@@ -1,0 +1,103 @@
+/* style.css */
+
+/* Fondo oscuro con rayas blancas que se mueven */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #fff;
+  background: repeating-linear-gradient(
+    90deg,
+    #000 0 70px,
+    #fff 70px 100px
+  );
+  background-size: 200px 100%;
+  animation: moveBackground 12s linear infinite;
+}
+
+@keyframes moveBackground {
+  from { background-position: 0 0; }
+  to { background-position: 200px 0; }
+}
+
+header {
+  background: rgba(0,0,0,0.85);
+  color: #fff;
+  padding: 20px;
+  text-align: center;
+  z-index: 1;
+  position: relative;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  background: rgba(17,17,17,0.85);
+  flex-wrap: wrap;
+  z-index: 1;
+  position: relative;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  padding: 15px 25px;
+  font-weight: bold;
+  transition: background 0.3s, color 0.3s;
+}
+
+nav a:hover {
+  background: #fff;
+  color: #000;
+}
+
+section {
+  padding: 40px 20px;
+  text-align: center;
+  background: rgba(0,0,0,0.7);
+  margin: 20px;
+  border-radius: 10px;
+  z-index: 1;
+  position: relative;
+}
+
+section h2 {
+  margin-bottom: 20px;
+  font-size: 2em;
+  font-weight: bold;
+  color: #ffcc00;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+  border-bottom: 3px solid #ffcc00;
+  display: inline-block;
+  padding-bottom: 8px;
+}
+
+.cards {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.card {
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  padding: 20px;
+  width: 250px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+footer {
+  text-align: center;
+  padding: 15px;
+  background: rgba(0,0,0,0.85);
+  color: #fff;
+  font-size: 0.9em;
+  position: relative;
+  z-index: 1;
+}

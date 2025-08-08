@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyectos Musicales</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Proyectos Musicales</h1>
+</header>
+
+<nav>
+  <a href="index.html">🏠 Inicio</a>
+  <a href="cine.html">🎬 Cine</a>
+  <a href="diseno.html">🎨 Diseño Gráfico</a>
+</nav>
+
+<section>
+  <h2>🎵 Música</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Soundtrack Original</h3>
+      <p>Composiciones para cortometrajes.</p>
+    </div>
+    <div class="card">
+      <h3>Remixes y Covers</h3>
+      <p>Versiones creativas de temas conocidos.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2025 Mi Portafolio Creativo
+</footer>
+
+</body>
+</html>

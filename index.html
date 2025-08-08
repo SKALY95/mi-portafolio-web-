@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Portafolio Creativo</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+
+<header>
+  <h1>Mi verso visual </h1>
+</header>
+
+<nav>
+  <a href="#" onclick="showSection(0); playSound(0)">🏠 Inicio</a>
+  <a href="#" onclick="showSection(1); playSound(1)">🎬 Cine</a>
+  <a href="#" onclick="showSection(2); playSound(2)">🎵 Música</a>
+  <a href="#" onclick="showSection(3); playSound(0)">🎨 Diseño Gráfico</a>
+  <a href="#" onclick="showSection(4); playSound(1)">👤 Quién soy yo</a>
+</nav>
+
+<section class="active">
+  <h2>🎼 Bienvenido a una parte de mi vida </h2>
+  <p>Déjate llevar por mi lenguaje hecho de imágenes y acordes..</p>
+</section>
+
+<section>
+  <h2>🎬 Proyectos de Cine</h2>
+  <div class="cards">
+    <div class="card" onclick="openModal('Corto Experimental', 'Ejemplo: <a href=\'https://youtube.com/shorts/NuA9RkOBYes?si=VEOrsuehLVhi5ETY\' target=\'_blank\'>Ver video</a>'); playSound(2)">
+      <h3>Corto Experimental</h3> <img src="images/cinegrupo.jpeg" alt="" style="width: 250px;"> 
+      <p>Un viaje visual por luces y sombras.</p>
+    </div>
+    <div class="card" onclick="openModal('Documental Urbano', 'Ejemplo: <a href=\'https://www.youtube.com/@skaly_men\' target=\'_blank\'>Ver documental</a>'); playSound(1)">
+      <h3>Documental Urbano</h3>
+      <video src="images/diabla.mp4" style="width: 220px;" controls></video>
+<p>parte de mi mundo de produccion musical.</p>
+  </div>
+</section>
+
+<!-- Sección Música -->
+<section id="musica">
+  <h2>Música</h2>
+  <p>Aquí podrás escuchar mis composiciones y trabajos musicales.</p>
+
+  <div style="display: flex; justify-content: center; margin-top: 20px;">
+    <div style="text-align: center; max-width: 350px;">
+      <h3>🎶 Soundtrack Original</h3>
+      <p>Composiciones para cortometrajes.</p>
+      <iframe style="border-radius:12px" 
+        src="https://open.spotify.com/embed/track/1cEpEdtN79aub1wq3vh1w3?utm_source=generator" 
+        width="300" height="152" frameBorder="0" allowfullscreen="" 
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+
+
+
+<section>
+  <h2>🎨 Diseño Gráfico</h2>
+  <div class="cards">
+  
+    <div class="card" onclick="openModal('Posters de Cine', 'Ejemplo: <a href=\'pdfs/flyers.pdf\' target=\'_blank\'>Ver PDF</a>'); playSound(1)">
+  <img src="images/cine.jpeg" alt="Poster de Cine" style="width:100%; border-radius:8px;">
+  <h3>Posters de Cine</h3>
+  <p>Diseño para producciones independientes.</p>
+</div>
+
+
+   <div class="card" onclick="window.open('pdfs/branding.pdf', '_blank')">
+  <img src="images/imginsta1.webp" alt="Identidad Visual" style="width:100%; border-radius:8px;">
+  <h3>Identidad Visual</h3>
+  <p>Book Fotográfico.</p>
+</div>
+
+</section>
+
+<section>
+    <div style="display: flex; justify-content: center;">
+  <img src="images/WhatsApp Image 2025-07-10 at 8.46.59 PM.jpeg" alt="" style="width: 150px;">
+</div>
+  <h2>👤 Rafael Ricardo Chaguendo </h2>
+  <p>Rafael Ricardo Chaguendo, conocido en el medio artístico musical como Skaly Men, es un apasionado productor creativo dedicado a diseñar y crear sonidos que conectan a través de historias. Amante del arte, las cámaras y el mundo audiovisual, actualmente está cursando un tecnólogo en multimedia, donde ha desarrollado diversas técnicas y profundizado sus conocimientos para seguir creciendo en su carrera. La música, el diseño y lo audiovisual son parte fundamental de su día a día y su motor para innovar constantemente. .</p>
+</section>
+
+
+<div class="buttons">
+  <button onclick="prevSection(); playSound(1)">⬅ Anterior</button>
+  <button onclick="nextSection(); playSound(2)">Siguiente ➡</button>
+</div>
+
+<button id="backBtn" style="margin: 20px auto; padding: 10px 25px; font-size: 1rem; cursor: pointer; display: block;">
+  ← inicio
+</button>
+
+
+<footer>
+  © 2025 Mi Portafolio Creativo - rafael ricardo chaguendo.
+</footer>
+
+<!-- Modal -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <h3 id="modalTitle"></h3>
+    <p id="modalText"></p>
+    <button class="close-btn" onclick="closeModal()">Cerrar</button>
+  </div>
+</div>
+
+<!-- Audios -->
+<audio id="sound0" src="musica/cinematic-piano-note-362716.mp3"></audio>
+<audio id="sound1" src="musica/klavier-ax27-271376.mp3"></audio>
+<audio id="sound2" src="musica/do-80236.mp3"></audio>
+
+<script>
+  let currentSection = 0;
+  const sections = document.querySelectorAll('section');
+
+  function showSection(index) {
+    sections[currentSection].classList.remove('active');
+    currentSection = index;
+    sections[currentSection].classList.add('active');
+  }
+
+  function nextSection() {
+    sections[currentSection].classList.remove('active');
+    currentSection = (currentSection + 1) % sections.length;
+    sections[currentSection].classList.add('active');
+  }
+
+  function prevSection() {
+    sections[currentSection].classList.remove('active');
+    currentSection = (currentSection - 1 + sections.length) % sections.length;
+    sections[currentSection].classList.add('active');
+  }
+
+  function openModal(title, html) {
+    document.getElementById('modalTitle').innerText = title;
+    document.getElementById('modalText').innerHTML = html;
+    document.getElementById('modal').style.display = 'flex';
+  }
+
+  function closeModal() {
+    document.getElementById('modal').style.display = 'none';
+  }
+
+  function playSound(num) {
+    const sound = document.getElementById('sound' + num);
+    sound.currentTime = 0;
+    sound.play();
+  }
+</script>
+<script>
+  document.getElementById('backBtn').addEventListener('click', () => {
+    window.location.href = 'section1.html'; // Asegúrate que el nombre coincida con tu archivo portada
+  });
+</script>
+
+</body>
+</html>
